@@ -3,7 +3,6 @@ import AppKit
 
 struct MenuBarView: View {
     @ObservedObject var model: CreditsViewModel
-    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -62,8 +61,7 @@ struct MenuBarView: View {
 
             HStack {
                 Button("앱 열기") {
-                    openWindow(id: AppConfig.mainWindowID)
-                    NSApp.activate(ignoringOtherApps: true)
+                    openMainWindow()
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(OpenRouterTheme.accent)
@@ -82,5 +80,14 @@ struct MenuBarView: View {
         .frame(width: 260)
         .background(OpenRouterTheme.card)
         .preferredColorScheme(.dark)
+    }
+
+    private func openMainWindow() {
+        NSApp.activate()
+        if let window = NSApp.windows.first(where: { $0.styleMask.contains(.titled) && !($0 is NSPanel) }) {
+            window.makeKeyAndOrderFront(nil)
+        } else {
+            NSApp.sendAction(#selector(NSApplication.newWindowForTab(_:)), to: nil, from: nil)
+        }
     }
 }

@@ -18,6 +18,7 @@ struct ContentView: View {
             .frame(maxWidth: 540, alignment: .leading)
         }
         .background(OpenRouterTheme.background.ignoresSafeArea())
+        .background(WindowConfigurator())
         .preferredColorScheme(.dark)
         #if os(macOS)
         .frame(minWidth: 420, minHeight: 520)
@@ -198,6 +199,19 @@ struct ContentView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.red.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
+}
+
+/// 메인 윈도우를 닫아도 NSWindow 객체가 해제되지 않게 해서 메뉴 막대의 "앱 열기"로 다시 열 수 있게 한다.
+private struct WindowConfigurator: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        DispatchQueue.main.async {
+            view.window?.isReleasedWhenClosed = false
+        }
+        return view
+    }
+
+    func updateNSView(_ nsView: NSView, context: Context) {}
 }
 
 #if DEBUG
