@@ -63,87 +63,66 @@ struct CreditsWidgetView: View {
             }
         }
         .containerBackground(for: .widget) {
-            LinearGradient(
-                colors: [Color.accentColor.opacity(0.18), Color.clear],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            OpenRouterTheme.card
         }
     }
 
-    @ViewBuilder
+    // MARK: - Balance
+
     private func content(_ snapshot: CreditSnapshot) -> some View {
-        switch family {
-        case .systemMedium:
-            HStack(alignment: .top, spacing: 16) {
-                balance(snapshot)
-                Spacer(minLength: 0)
-                details(snapshot)
+        VStack(spacing: family == .systemMedium ? 6 : 3) {
+            HStack(spacing: 4) {
+                Text("Total available")
+                Image(systemName: "info.circle")
+                    .font(.system(size: family == .systemMedium ? 12 : 10))
             }
-        default:
-            VStack(alignment: .leading, spacing: 6) {
-                balance(snapshot)
-                Spacer(minLength: 0)
-                details(snapshot)
-            }
-        }
-    }
-
-    private func balance(_ snapshot: CreditSnapshot) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Label(
-                snapshot.source == .account ? "잔여 크레딧" : "키 한도 잔여",
-                systemImage: snapshot.source == .account ? "creditcard.fill" : "key.fill"
-            )
-            .font(.caption2.weight(.medium))
-            .foregroundStyle(.secondary)
+            .font(.system(size: family == .systemMedium ? 15 : 12, weight: .medium))
+            .foregroundStyle(OpenRouterTheme.secondaryText)
 
             Text(snapshot.remainingText)
-                .font(.system(size: family == .systemMedium ? 34 : 30, weight: .bold, design: .rounded))
-                .minimumScaleFactor(0.6)
+                .font(.system(size: family == .systemMedium ? 50 : 38, weight: .bold))
+                .tracking(-1.2)
+                .minimumScaleFactor(0.5)
                 .lineLimit(1)
-                .foregroundStyle(snapshot.isNegative ? Color.red : Color.primary)
+                .foregroundStyle(snapshot.isNegative ? Color.red : OpenRouterTheme.primaryText)
+
+            Text(subtitle(for: snapshot))
+                .font(.system(size: family == .systemMedium ? 15 : 11))
+                .foregroundStyle(OpenRouterTheme.secondaryText)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
         }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+        .padding(.horizontal, family == .systemMedium ? 24 : 8)
     }
 
-    @ViewBuilder
-    private func details(_ snapshot: CreditSnapshot) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            if snapshot.source == .account {
-                if let used = snapshot.totalUsage {
-                    Text("사용 \(CreditFormat.usd(used))")
-                }
-                if let total = snapshot.totalCredits {
-                    Text("충전 \(CreditFormat.usd(total))")
-                }
-            } else {
-                if let used = snapshot.keyUsage {
-                    Text("사용 \(CreditFormat.usd(used))")
-                }
-                if let limit = snapshot.keyLimit {
-                    Text("한도 \(CreditFormat.usd(limit))")
-                }
-                Text("키 한도 기준")
-            }
-
-            Text(snapshot.fetchedAt, style: .relative)
-        }
-        .font(.caption2)
-        .foregroundStyle(.secondary)
-        .monospacedDigit()
-        .lineLimit(1)
+    private func subtitle(for snapshot: CreditSnapshot) -> String {
+        snapshot.source == .account ? "Pay-as-you-go balance" : "API key balance"
     }
+
+    // MARK: - Empty
 
     private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Image(systemName: "key.horizontal.fill")
-                .font(.title3)
-                .foregroundStyle(.secondary)
-            Text("앱에서 API 키를\n설정해 주세요")
-                .font(.caption.weight(.medium))
-                .foregroundStyle(.secondary)
+        VStack(spacing: 4) {
+            Text("Total available")
+                .font(.system(size: family == .systemMedium ? 15 : 12, weight: .medium))
+                .foregroundStyle(OpenRouterTheme.secondaryText)
+
+            Text("$—")
+                .font(.system(size: family == .systemMedium ? 50 : 38, weight: .bold))
+                .tracking(-1.2)
+                .foregroundStyle(OpenRouterTheme.primaryText)
+
+            Text("Open the app to add your API key")
+                .font(.system(size: family == .systemMedium ? 15 : 10))
+                .foregroundStyle(OpenRouterTheme.secondaryText)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+        .padding(.horizontal, family == .systemMedium ? 24 : 8)
     }
 }
 
