@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import WidgetKit
 
 @MainActor
@@ -12,11 +13,22 @@ final class CreditsViewModel: ObservableObject {
     private let keychain = KeychainStore()
     private let store = SharedStore()
     private let client = OpenRouterClient()
+    private let settings: AppSettings
     private var refreshTimer: Timer?
+    private var cancellables = Set<AnyCancellable>()
 
-    init() {
+    init(settings: AppSettings) {
+        self.settings = settings
         snapshot = store.loadSnapshot()
         hasSavedKey = savedKey() != nil
+
+        settings.$refreshIntervalMinutes
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                self?.startAutoRefreshIfNeeded()
+            }
+            .store(in: &cancellables)
+
         startAutoRefreshIfNeeded()
     }
 
@@ -89,12 +101,13 @@ final class CreditsViewModel: ObservableObject {
         (try? keychain.read()).flatMap { $0 }
     }
 
-    /// 메뉴 막대 잔액을 5분마다 자동 갱신한다.
+    /// 설정된 주기(분)마다 메뉴 막대/위젯 잔액을 자동 갱신한다.
     private func startAutoRefreshIfNeeded() {
         refreshTimer?.invalidate()
         refreshTimer = nil
         guard hasSavedKey else { return }
-        refreshTimer = Timer.scheduledTimer(withTimeInterval: 5 * 60, repeats: true) { [weak self] _ in
+        let interval = TimeInterval(settings.refreshIntervalMinutes * 60)
+        refreshTimer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 await self?.refresh()
             }

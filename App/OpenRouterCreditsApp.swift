@@ -8,8 +8,8 @@ struct OpenRouterCreditsApp: App {
     @StateObject private var menuBar: MenuBarController
 
     init() {
-        let model = CreditsViewModel()
         let settings = AppSettings()
+        let model = CreditsViewModel(settings: settings)
         _model = StateObject(wrappedValue: model)
         _settings = StateObject(wrappedValue: settings)
         _menuBar = StateObject(wrappedValue: MenuBarController(model: model, settings: settings))

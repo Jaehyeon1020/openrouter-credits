@@ -1,5 +1,6 @@
 import Foundation
 import ServiceManagement
+import WidgetKit
 
 @MainActor
 final class AppSettings: ObservableObject {
@@ -13,11 +14,26 @@ final class AppSettings: ObservableObject {
         }
     }
 
+    /// 자동 업데이트 주기 (분, 1~1440). App Group 저장소에 저장되어 위젯과 공유된다.
+    @Published var refreshIntervalMinutes: Int {
+        didSet {
+            let clamped = SharedStore.clampRefreshInterval(refreshIntervalMinutes)
+            if clamped != refreshIntervalMinutes {
+                refreshIntervalMinutes = clamped
+                return
+            }
+            guard refreshIntervalMinutes != oldValue else { return }
+            sharedStore.saveRefreshIntervalMinutes(refreshIntervalMinutes)
+            WidgetCenter.shared.reloadTimelines(ofKind: AppConfig.widgetKind)
+        }
+    }
+
     /// 로그인 시 자동 실행 여부
     @Published private(set) var launchAtLogin: Bool
     @Published private(set) var loginItemError: String?
 
     private let defaults: UserDefaults
+    private let sharedStore = SharedStore()
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -26,6 +42,7 @@ final class AppSettings: ObservableObject {
         } else {
             self.showInMenuBar = defaults.bool(forKey: Self.showInMenuBarKey)
         }
+        self.refreshIntervalMinutes = SharedStore().loadRefreshIntervalMinutes()
         self.launchAtLogin = SMAppService.mainApp.status == .enabled
         self.loginItemError = nil
     }

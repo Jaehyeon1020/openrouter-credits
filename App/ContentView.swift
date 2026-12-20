@@ -193,6 +193,28 @@ struct ContentView: View {
                 .toggleStyle(.switch)
                 .tint(OpenRouterTheme.accent)
 
+                HStack(alignment: .center, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("자동 업데이트 주기")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(OpenRouterTheme.primaryText)
+                        Text("메뉴 막대와 위젯 잔액을 \(settings.refreshIntervalMinutes)분마다 새로 가져옵니다. (1–1440분)")
+                            .font(.caption)
+                            .foregroundStyle(OpenRouterTheme.secondaryText)
+                    }
+
+                    Spacer(minLength: 8)
+
+                    TextField("5", value: $settings.refreshIntervalMinutes, format: .number.grouping(.never))
+                        .textFieldStyle(.roundedBorder)
+                        .multilineTextAlignment(.trailing)
+                        .frame(width: 64)
+
+                    Text("분")
+                        .font(.system(size: 13))
+                        .foregroundStyle(OpenRouterTheme.secondaryText)
+                }
+
                 Toggle(isOn: Binding(
                     get: { settings.launchAtLogin },
                     set: { settings.setLaunchAtLogin($0) }
@@ -279,7 +301,8 @@ private struct WindowConfigurator: NSViewRepresentable {
 #if DEBUG
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ContentView(model: CreditsViewModel(), settings: AppSettings())
+        let settings = AppSettings()
+        return ContentView(model: CreditsViewModel(settings: settings), settings: settings)
     }
 }
 #endif
