@@ -13,8 +13,8 @@ settings:
     CODE_SIGN_STYLE: Automatic
     # macOS App Group은 팀 ID 접두사 형식이 필요하다: "<TEAMID>.group.<id>"
     APP_GROUP_ID: $(TeamIdentifierPrefix)group.dev.jaehyeon.openroutercredits
-    # 팀을 지정하려면 아래 주석을 풀고 Development Team ID를 넣거나 Xcode에서 선택하세요.
-    # DEVELOPMENT_TEAM: XXXXXXXXXX
+    # 무료 Personal Team ID (Xcode에서 Personal Team 선택 시 자동 등록됨)
+    DEVELOPMENT_TEAM: WWZSGSL78H
 
 targets:
   OpenRouterCredits:
