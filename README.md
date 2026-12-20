@@ -1,12 +1,12 @@
-# OpenRouter Credits (macOS + iOS + Widget)
+# OpenRouter Credits (macOS + Widget)
 
-OpenRouter API 키를 넣으면 **잔여 크레딧**을 보여주는 SwiftUI 멀티플랫폼 앱과 WidgetKit 위젯.
-하나의 Xcode 멀티플랫폼 타깃으로 Mac과 iPhone/iPad를 모두 지원합니다.
+OpenRouter API 키를 넣으면 **잔여 크레딧**을 보여주는 macOS SwiftUI 앱과 WidgetKit 위젯.
+Mac 데스크톱·알림 센터 위젯으로 잔액을 볼 수 있습니다. (iOS 타깃 제외, macOS 14+ 전용)
 
 ## 가능한가요? → 네
 
-- SwiftUI 멀티플랫폼 앱 타깃 하나로 macOS 14+ / iOS 17+ 동시 지원
-- WidgetKit 익스텐션으로 홈 화면(iOS)·데스크톱/알림 센터(macOS) 위젯 제공
+- SwiftUI macOS 앱 타깃 하나로 macOS 14+ 지원
+- WidgetKit 익스텐션으로 데스크톱/알림 센터 위젯 제공
 - 앱과 위젯은 **App Group**(UserDefaults)으로 마지막 스냅샷을 공유하고,
   **공유 키체인 접근 그룹**으로 API 키를 공유
 - 위젯은 타임라인을 만들 때 직접 OpenRouter API를 호출해 최신 잔액을 가져오고,
@@ -16,14 +16,15 @@ OpenRouter API 키를 넣으면 **잔여 크레딧**을 보여주는 SwiftUI 멀
 
 | 항목 | 상태 |
 | --- | --- |
+| 타깃 구성 | macOS 앱 + WidgetKit 익스텐션 (macOS 전용) |
 | 프로젝트 구조 / Swift 소스 | 작성 완료 |
 | `xcodegen generate` 로 Xcode 프로젝트 생성 | 완료 (`OpenRouterCredits.xcodeproj`) |
 | macOS SDK 대상 `swiftc -typecheck` (Shared / App / Widget) | 통과 |
 | Xcode에서 실제 빌드·실행·서명 | **미검증** — 이 Mac에 Xcode 앱이 설치되어 있지 않음 (Command Line Tools만 있음) |
 | 앱 아이콘 / 테스트 | 아직 없음 |
 
-> 이 환경에는 Xcode가 없어 `xcodebuild` 빌드와 시뮬레이터 실행은 못 했습니다.
-> Xcode 설치 후 아래 "실행 방법"대로 열어서 팀 선택만 하면 됩니다.
+> 이 환경에는 Xcode가 없어 `xcodebuild` 빌드·실행은 못 했습니다.
+> Xcode 설치 후 아래 "실행 방법"대로 열어서 Personal Team만 고르면 됩니다.
 
 ## 구조
 
@@ -62,7 +63,7 @@ openrouter-credits/
 ## 실행 방법
 
 ### 1. Xcode 설치
-App Store에서 Xcode(15 이상, iOS 17 / macOS 14 SDK 포함)를 설치하고 한 번 실행해 줍니다.
+App Store에서 Xcode(15 이상, macOS 14 SDK 포함)를 설치하고 한 번 실행해 줍니다.
 
 ### 2. 프로젝트 열기
 ```bash
@@ -70,27 +71,24 @@ open ~/repo/openrouter-credits/OpenRouterCredits.xcodeproj
 ```
 `project.yml`을 수정한 뒤에는 `xcodegen generate` 로 프로젝트를 다시 만듭니다 (XcodeGen은 이미 설치됨).
 
-### 3. 서명 설정 (무료 Apple ID로 충분)
-유료 Apple Developer Program은 필요 없습니다. 개인 용도라면 **Xcode에 무료 Apple ID를 로그인해
-Personal Team을 선택**하면 됩니다. (App Store/TestFlight 배포나 Developer ID 배포가 필요할 때만 유료)
+### 3. 서명 설정 (무료 Personal Team으로 충분)
+Mac 전용이라 **유료 Apple Developer Program은 필요 없습니다.** 무료 Apple ID만 있으면 됩니다.
 
 - Xcode → Settings → Accounts에서 Apple ID 추가(무료)
 - `OpenRouterCredits` 타깃 → Signing & Capabilities → Team에서 Personal Team 선택
 - `OpenRouterCreditsWidget` 타깃도 동일하게 선택
 - App Groups / Keychain Sharing / App Sandbox(+네트워크 클라이언트)는 entitlements 파일에 이미 정의되어 있음
-- 무료 Personal Team으로는 **Mac 로컬 실행은 제한 없이** 가능하고, iPhone은 본인 기기에 설치할 수 있지만
-  프로비저닝 프로파일이 **7일마다 만료**되어 재빌드·재설치가 필요합니다 (기기 3대, 앱 3개, App ID 10개/7일 제한).
+- macOS 로컬 실행에는 iOS 기기 설치 같은 7일 프로비저닝 만료 제약이 없습니다.
+  (Apple Development 인증서 유효기간은 1년이고, 만료되면 다시 서명해 빌드하면 됩니다)
 - 번들 ID/App Group을 바꾸고 싶다면 `project.yml`에서 아래 값을 **같은 값으로** 바꾼 뒤 `xcodegen generate`:
   - `PRODUCT_BUNDLE_IDENTIFIER` (앱 / 위젯)
-  - `APP_GROUP_ID` 두 줄 — iOS는 `group.<id>`, macOS는 `$(TeamIdentifierPrefix)group.<id>`
+  - `APP_GROUP_ID` — macOS는 팀 ID 접두사 형식 `$(TeamIdentifierPrefix)group.<id>`
   - `KeychainAccessGroup` (Info.plist / entitlements)
   - `Shared/AppConfig.swift`의 `baseAppGroupID`, `keychainService`
 
 ### 4. 실행
-- **Mac**: 실행 스킴 `OpenRouterCredits` → My Mac → Run.
-  위젯은 데스크톱 우클릭 → "위젯 편집" 또는 알림 센터에서 "OpenRouter 잔여 크레딧"을 추가합니다.
-- **iPhone**: 실행 대상으로 연결된 iPhone(또는 시뮬레이터) 선택 → Run.
-  홈 화면 길게 누르기 → + → "OpenRouter 크레딧" 위젯 추가(small/medium 지원).
+실행 스킴 `OpenRouterCredits` → My Mac → Run.
+위젯은 데스크톱 우클릭 → "위젯 편집" (또는 알림 센터 → 위젯 편집)에서 "OpenRouter 크레딧"을 추가합니다.
 
 ### 5. API 키
 - 계정 전체 잔액을 보려면 https://openrouter.ai/settings/keys 에서 Management API key를 발급해 입력합니다.
@@ -98,13 +96,15 @@ Personal Team을 선택**하면 됩니다. (App Store/TestFlight 배포나 Devel
 
 ## 주의사항 / 트레이드오프
 
-- **Apple Developer 계정(무료 Personal Team)**: Apple의 Supported capabilities 표 기준으로
-  App Groups / Keychain Sharing / App Sandbox 는 무료 Apple Developer 계정에서도 사용 가능합니다.
-  다만 위젯은 ad-hoc 서명으로는 macOS `chronod`가 로드를 거부하므로 **Apple Development 인증서(무료 팀 서명)** 가 필요합니다.
-  - macOS: App Group ID가 팀 ID 접두사 형식(`<TEAMID>.group.<id>`)이어야 해서 `project.yml`의 `APP_GROUP_ID[sdk=macosx*]`와
-    `Shared/AppConfig.swift`(서명에서 Team ID를 읽어 구성)에서 처리합니다.
+- **Apple Developer 계정(무료 Personal Team)**: macOS 전용이므로 무료 Apple ID Personal Team으로 충분합니다.
+  Apple의 Supported capabilities(macOS) 표 기준으로 App Groups / Keychain Sharing / App Sandbox / Hardened runtime 이
+  무료 Apple Developer 계정에도 허용됩니다.
+  - 위젯은 ad-hoc 서명으로는 macOS `chronod`가 로드를 거부하므로 **Apple Development 인증서(무료 Personal Team 서명)** 가 필요합니다.
+  - macOS App Group ID는 팀 ID 접두사 형식(`<TEAMID>.group.<id>`, 등록 불필요)이어야 해서
+    `project.yml`의 `APP_GROUP_ID`(`$(TeamIdentifierPrefix)group.<id>`)와
+    `Shared/AppConfig.swift`(서명에서 Team ID를 읽어 런타임 구성)에서 처리합니다.
   - 키체인 공유가 실패하면 앱 내부 키체인으로 폴백하고, 위젯이 키를 직접 못 읽으면 마지막 스냅샷만 표시됩니다.
-  - iOS에서 App Group 등록이 막히는 경우(팀/식별자 충돌 등)에도 앱 자체는 동작하며, 앱이 저장한 스냅샷/키 공유만 제한됩니다.
+  - 다른 Mac에 배포하거나 Developer ID 서명·notarization이 필요할 때만 유료 프로그램이 필요합니다.
 - **Info.plist의 `$(APP_GROUP_ID)` / `$(AppIdentifierPrefix)`**: Xcode 빌드 시 팀 ID로 펼쳐집니다.
   펼쳐지지 않으면 `AppConfig`가 macOS에서는 서명의 Team ID로 App Group ID를 직접 만들고,
   키체인 접근 그룹은 `nil`로 처리해 앱 단독 저장으로 폴백합니다.
@@ -112,7 +112,7 @@ Personal Team을 선택**하면 됩니다. (App Store/TestFlight 배포나 Devel
   macOS App Group 컨테이너를 쓰려면 샌드박스가 필요합니다.
 - **API 키 종류**: `/credits` 는 Management key가 없으면 403이므로, 일반 키 사용자는 위젯에
   "키 한도 기준"으로 표시됩니다.
-- **위젯 갱신**: 5분 간격은 요청값이며, iOS/macOS 시스템이 전력 상황과 위젯 갱신 예산에 따라 지연하거나 생략할 수 있습니다. (시스템이 허용하는 실제 최소 주기는 보통 15분 내외로 더 길어질 수 있음)
+- **위젯 갱신**: 5분 간격은 요청값이며, macOS 시스템이 전력 상황과 위젯 갱신 예산에 따라 지연하거나 생략할 수 있습니다. (시스템이 허용하는 실제 최소 주기는 보통 15분 내외로 더 길어질 수 있음)
 
 ## 다음 단계 아이디어
 

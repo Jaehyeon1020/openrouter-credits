@@ -2,7 +2,6 @@ name: OpenRouterCredits
 options:
   bundleIdPrefix: dev.jaehyeon
   deploymentTarget:
-    iOS: "17.0"
     macOS: "14.0"
   createIntermediateGroups: true
 
@@ -12,16 +11,15 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
-    # iOS App Group은 "group.<id>", macOS는 팀 ID 접두사가 필요하다: "<TEAMID>.group.<id>"
-    APP_GROUP_ID: group.dev.jaehyeon.openroutercredits
-    "APP_GROUP_ID[sdk=macosx*]": "$(TeamIdentifierPrefix)group.dev.jaehyeon.openroutercredits"
+    # macOS App Group은 팀 ID 접두사 형식이 필요하다: "<TEAMID>.group.<id>"
+    APP_GROUP_ID: $(TeamIdentifierPrefix)group.dev.jaehyeon.openroutercredits
     # 팀을 지정하려면 아래 주석을 풀고 Development Team ID를 넣거나 Xcode에서 선택하세요.
     # DEVELOPMENT_TEAM: XXXXXXXXXX
 
 targets:
   OpenRouterCredits:
     type: application
-    supportedDestinations: [iOS, macOS]
+    platform: macOS
     sources:
       - path: App
       - path: Shared
@@ -35,7 +33,6 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
-        UILaunchScreen: {}
         AppGroupIdentifier: $(APP_GROUP_ID)
         KeychainAccessGroup: $(AppIdentifierPrefix)group.dev.jaehyeon.openroutercredits
     entitlements:
@@ -51,13 +48,12 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.jaehyeon.openroutercredits
         PRODUCT_NAME: OpenRouterCredits
-        TARGETED_DEVICE_FAMILY: "1,2"
         ENABLE_PREVIEWS: YES
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
 
   OpenRouterCreditsWidget:
     type: app-extension
-    supportedDestinations: [iOS, macOS]
+    platform: macOS
     sources:
       - path: Widget
       - path: Shared
@@ -83,6 +79,5 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.jaehyeon.openroutercredits.widget
-        TARGETED_DEVICE_FAMILY: "1,2"
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
