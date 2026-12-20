@@ -19,8 +19,8 @@ struct CreditsProvider: TimelineProvider {
     func getTimeline(in context: Context, completion: @escaping (Timeline<CreditsEntry>) -> Void) {
         Task {
             let entry = await loadEntry()
-            let refresh = Calendar.current.date(byAdding: .minute, value: 30, to: .now)
-                ?? .now.addingTimeInterval(30 * 60)
+            let refresh = Calendar.current.date(byAdding: .minute, value: 5, to: .now)
+                ?? .now.addingTimeInterval(5 * 60)
             completion(Timeline(entries: [entry], policy: .after(refresh)))
         }
     }

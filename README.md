@@ -43,7 +43,7 @@ openrouter-credits/
 │   └── SharedStore.swift           # App Group UserDefaults에 스냅샷 저장
 └── Widget/
     ├── OpenRouterCreditsWidgetBundle.swift
-    └── CreditsWidget.swift         # small/medium 위젯, 30분 주기 타임라인
+    └── CreditsWidget.swift         # small/medium 위젯, 5분 주기 타임라인
 ```
 
 ## 동작 방식
@@ -57,7 +57,7 @@ openrouter-credits/
    (일반 키로는 계정 전체 잔액 자체를 API로 가져올 수 없습니다.)
 4. 스냅샷을 App Group UserDefaults에 저장하고 위젯 타임라인을 리로드합니다.
 5. 위젯은 타임라인 생성 시 키체인의 키로 직접 API를 호출하고, 실패하면 마지막 스냅샷을 보여줍니다.
-   새로고침 간격은 30분을 요청하지만 실제 실행 시점은 시스템이 결정합니다.
+   새로고침 간격은 5분을 요청하지만 실제 실행 시점은 시스템이 결정합니다.
 
 ## 실행 방법
 
@@ -104,7 +104,7 @@ open ~/repo/openrouter-credits/OpenRouterCredits.xcodeproj
   macOS App Group 컨테이너를 쓰려면 샌드박스가 필요합니다.
 - **API 키 종류**: `/credits` 는 Management key가 없으면 403이므로, 일반 키 사용자는 위젯에
   "키 한도 기준"으로 표시됩니다.
-- **위젯 갱신**: 30분 간격은 요청값이며, iOS/macOS 시스템이 전력 상황에 따라 지연하거나 생략할 수 있습니다.
+- **위젯 갱신**: 5분 간격은 요청값이며, iOS/macOS 시스템이 전력 상황과 위젯 갱신 예산에 따라 지연하거나 생략할 수 있습니다. (시스템이 허용하는 실제 최소 주기는 보통 15분 내외로 더 길어질 수 있음)
 
 ## 다음 단계 아이디어
 
