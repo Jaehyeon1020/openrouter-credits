@@ -10,11 +10,13 @@ final class MenuBarController: NSObject, ObservableObject {
     private let popover = NSPopover()
     private let model: CreditsViewModel
     private let settings: AppSettings
+    private let onOpenApp: () -> Void
     private var cancellables = Set<AnyCancellable>()
 
-    init(model: CreditsViewModel, settings: AppSettings) {
+    init(model: CreditsViewModel, settings: AppSettings, onOpenApp: @escaping () -> Void) {
         self.model = model
         self.settings = settings
+        self.onOpenApp = onOpenApp
         super.init()
         observeModel()
         observeSettings()
@@ -101,7 +103,11 @@ final class MenuBarController: NSObject, ObservableObject {
 
     private func showPopover(from button: NSStatusBarButton) {
         if popover.contentViewController == nil {
-            let hosting = NSHostingController(rootView: MenuBarView(model: model))
+            let view = MenuBarView(model: model, onOpenApp: { [weak self] in
+                self?.closePopover()
+                self?.onOpenApp()
+            })
+            let hosting = NSHostingController(rootView: view)
             hosting.sizingOptions = [.preferredContentSize]
             popover.contentViewController = hosting
             popover.contentSize = NSSize(width: 260, height: 184)

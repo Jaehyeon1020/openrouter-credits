@@ -20,7 +20,6 @@ struct ContentView: View {
             .frame(maxWidth: 540, alignment: .leading)
         }
         .background(OpenRouterTheme.background.ignoresSafeArea())
-        .background(WindowConfigurator())
         .preferredColorScheme(.dark)
         #if os(macOS)
         .frame(minWidth: 420, minHeight: 520)
@@ -180,19 +179,6 @@ struct ContentView: View {
                 .foregroundStyle(OpenRouterTheme.primaryText)
 
             VStack(alignment: .leading, spacing: 14) {
-                Toggle(isOn: $settings.showInMenuBar) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("메뉴 막대에 잔액 표시")
-                            .font(.system(size: 13, weight: .medium))
-                            .foregroundStyle(OpenRouterTheme.primaryText)
-                        Text("끄면 메뉴 막대에서 잔액이 사라집니다. 이 창에서 다시 켤 수 있습니다.")
-                            .font(.caption)
-                            .foregroundStyle(OpenRouterTheme.secondaryText)
-                    }
-                }
-                .toggleStyle(.switch)
-                .tint(OpenRouterTheme.accent)
-
                 HStack(alignment: .center, spacing: 8) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("자동 업데이트 주기")
@@ -214,6 +200,19 @@ struct ContentView: View {
                         .font(.system(size: 13))
                         .foregroundStyle(OpenRouterTheme.secondaryText)
                 }
+
+                Toggle(isOn: $settings.showInMenuBar) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("메뉴 막대에 잔액 표시")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(OpenRouterTheme.primaryText)
+                        Text("끄면 메뉴 막대에서 잔액이 사라집니다. 이 창에서 다시 켤 수 있습니다.")
+                            .font(.caption)
+                            .foregroundStyle(OpenRouterTheme.secondaryText)
+                    }
+                }
+                .toggleStyle(.switch)
+                .tint(OpenRouterTheme.accent)
 
                 Toggle(isOn: Binding(
                     get: { settings.launchAtLogin },
@@ -278,24 +277,6 @@ struct ContentView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.red.opacity(0.12), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
-}
-
-/// 메인 윈도우를 닫아도 NSWindow 객체가 해제되지 않게 해서 메뉴 막대의 "앱 열기"로 다시 열 수 있게 한다.
-private struct WindowConfigurator: NSViewRepresentable {
-    func makeNSView(context: Context) -> NSView {
-        let view = NSView()
-        DispatchQueue.main.async {
-            guard let window = view.window else { return }
-            window.isReleasedWhenClosed = false
-            // 로그인 항목으로 실행됐을 때는 메뉴 막대에만 조용히 상주한다.
-            if AppDelegate.launchedAsLoginItem {
-                window.close()
-            }
-        }
-        return view
-    }
-
-    func updateNSView(_ nsView: NSView, context: Context) {}
 }
 
 #if DEBUG

@@ -12,6 +12,7 @@
 		0E4B0DEE08D70B83BD0D70A8 /* OpenRouterClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65BAAD3B81F2C6CEEDEF6F2E /* OpenRouterClient.swift */; };
 		17654975B7E980B9A439CB04 /* OpenRouterCreditsWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75581C22331EE8EDA791ACE5 /* OpenRouterCreditsWidgetBundle.swift */; };
 		17F443624AF8E5A42AAB6320 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB40AE4E87502E35D16EB5C6 /* SharedStore.swift */; };
+		1E0D346A5F79F4B5D302C4B6 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28B291B4922E8F533C86C7A2 /* AppEnvironment.swift */; };
 		21DC9AE1045DA33E1BD1BA18 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2FB432AF01404AC011892EC /* MenuBarView.swift */; };
 		38C50816FC1830D336F4AB29 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6018EE31B35C7DAE79EF7B8 /* AppConfig.swift */; };
 		3B4A13CF04555E321478EC21 /* CreditSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD3D1052FF522F0DCD23BF5 /* CreditSnapshot.swift */; };
@@ -29,6 +30,7 @@
 		CAACBDBD6EB989866CA437D7 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB40AE4E87502E35D16EB5C6 /* SharedStore.swift */; };
 		E94224C3FAB8493C27D6C57A /* CreditsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 015A1E8D25AE0D35C231EF0B /* CreditsWidget.swift */; };
 		EB1A9712A5C8BA04F05FE14C /* OpenRouterClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65BAAD3B81F2C6CEEDEF6F2E /* OpenRouterClient.swift */; };
+		F5F84C44849E4C68A408ABFA /* MainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5806D8846D065A8D24677570 /* MainWindowController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -61,9 +63,11 @@
 		0C83463085716D4C5ACD19E1 /* OpenRouterCreditsWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenRouterCreditsWidget.entitlements; sourceTree = "<group>"; };
 		0CAB60FED85042802B187676 /* OpenRouterCreditsWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OpenRouterCreditsWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		21437A1C1ECD0C52C65E7E3A /* OpenRouterTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenRouterTheme.swift; sourceTree = "<group>"; };
+		28B291B4922E8F533C86C7A2 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		2BE1718ABE4DDE6DE711C003 /* OpenRouterCredits.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenRouterCredits.entitlements; sourceTree = "<group>"; };
 		3AD3D1052FF522F0DCD23BF5 /* CreditSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditSnapshot.swift; sourceTree = "<group>"; };
 		43E5935A224209446D8BA4BB /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		5806D8846D065A8D24677570 /* MainWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
 		65BAAD3B81F2C6CEEDEF6F2E /* OpenRouterClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenRouterClient.swift; sourceTree = "<group>"; };
 		675E8CE8BECA4F3BC41DF53F /* OpenRouterCreditsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenRouterCreditsApp.swift; sourceTree = "<group>"; };
 		67857764494CF1783FDE04E2 /* OpenRouterCredits.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenRouterCredits.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -116,10 +120,12 @@
 			isa = PBXGroup;
 			children = (
 				DC06476D03840E7C746E1F8B /* AppDelegate.swift */,
+				28B291B4922E8F533C86C7A2 /* AppEnvironment.swift */,
 				F42876A03C59EC52BAD38E0E /* AppSettings.swift */,
 				74DFDC408CDA45B829B78917 /* ContentView.swift */,
 				A9AA160DD542E5DE872F303C /* CreditsViewModel.swift */,
 				95A7B23D00BA3D2D538CC2E4 /* Info.plist */,
+				5806D8846D065A8D24677570 /* MainWindowController.swift */,
 				A6EF49E47AD06107D5C42CB8 /* MenuBarController.swift */,
 				D2FB432AF01404AC011892EC /* MenuBarView.swift */,
 				2BE1718ABE4DDE6DE711C003 /* OpenRouterCredits.entitlements */,
@@ -224,11 +230,13 @@
 			files = (
 				38C50816FC1830D336F4AB29 /* AppConfig.swift in Sources */,
 				BDA565036D1B584AAB9497BE /* AppDelegate.swift in Sources */,
+				1E0D346A5F79F4B5D302C4B6 /* AppEnvironment.swift in Sources */,
 				0DA6D614FD40F6676767B0BD /* AppSettings.swift in Sources */,
 				00441C58DACDE55A29A1ED04 /* ContentView.swift in Sources */,
 				3B4A13CF04555E321478EC21 /* CreditSnapshot.swift in Sources */,
 				C0CB811C0816A6E7141EC2D9 /* CreditsViewModel.swift in Sources */,
 				98E0534DB15F156D0574FB97 /* KeychainStore.swift in Sources */,
+				F5F84C44849E4C68A408ABFA /* MainWindowController.swift in Sources */,
 				684EA72C896B45E79ED41560 /* MenuBarController.swift in Sources */,
 				21DC9AE1045DA33E1BD1BA18 /* MenuBarView.swift in Sources */,
 				EB1A9712A5C8BA04F05FE14C /* OpenRouterClient.swift in Sources */,
