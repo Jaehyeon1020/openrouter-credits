@@ -9,30 +9,19 @@ final class MenuBarController: NSObject, ObservableObject {
     private var statusItem: NSStatusItem?
     private let popover = NSPopover()
     private let model: CreditsViewModel
+    private let settings: AppSettings
     private var cancellables = Set<AnyCancellable>()
 
-    init(model: CreditsViewModel) {
+    init(model: CreditsViewModel, settings: AppSettings) {
         self.model = model
+        self.settings = settings
         super.init()
-        setupStatusItem()
         observeModel()
+        observeSettings()
+        updateVisibility(settings.showInMenuBar)
     }
 
     // MARK: - Setup
-
-    private func setupStatusItem() {
-        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        if let button = item.button {
-            button.target = self
-            button.action = #selector(togglePopover(_:))
-            button.imagePosition = .noImage
-            button.font = titleFont
-            button.toolTip = "OpenRouter 잔액"
-            button.setAccessibilityLabel("OpenRouter 잔액")
-        }
-        statusItem = item
-        updateTitle(model.snapshot)
-    }
 
     private var titleFont: NSFont {
         NSFont.monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .bold)
@@ -45,6 +34,42 @@ final class MenuBarController: NSObject, ObservableObject {
                 self?.updateTitle(snapshot)
             }
             .store(in: &cancellables)
+    }
+
+    private func observeSettings() {
+        settings.$showInMenuBar
+            .receive(on: RunLoop.main)
+            .sink { [weak self] visible in
+                self?.updateVisibility(visible)
+            }
+            .store(in: &cancellables)
+    }
+
+    private func updateVisibility(_ visible: Bool) {
+        if visible {
+            createStatusItemIfNeeded()
+        } else if let item = statusItem {
+            if popover.isShown {
+                popover.performClose(nil)
+            }
+            NSStatusBar.system.removeStatusItem(item)
+            statusItem = nil
+        }
+    }
+
+    private func createStatusItemIfNeeded() {
+        guard statusItem == nil else { return }
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        if let button = item.button {
+            button.target = self
+            button.action = #selector(togglePopover(_:))
+            button.imagePosition = .noImage
+            button.font = titleFont
+            button.toolTip = "OpenRouter 잔액"
+            button.setAccessibilityLabel("OpenRouter 잔액")
+        }
+        statusItem = item
+        updateTitle(model.snapshot)
     }
 
     private func updateTitle(_ snapshot: CreditSnapshot?) {

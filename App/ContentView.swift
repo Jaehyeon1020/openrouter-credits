@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @ObservedObject var model: CreditsViewModel
+    @ObservedObject var settings: AppSettings
 
     var body: some View {
         ScrollView {
@@ -12,6 +13,7 @@ struct ContentView: View {
                     errorBanner(errorMessage)
                 }
                 keySection
+                preferencesSection
                 footnote
             }
             .padding(24)
@@ -171,6 +173,61 @@ struct ContentView: View {
         }
     }
 
+    private var preferencesSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("환경설정")
+                .font(.headline)
+                .foregroundStyle(OpenRouterTheme.primaryText)
+
+            VStack(alignment: .leading, spacing: 14) {
+                Toggle(isOn: $settings.showInMenuBar) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("메뉴 막대에 잔액 표시")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(OpenRouterTheme.primaryText)
+                        Text("끄면 메뉴 막대에서 잔액이 사라집니다. 이 창에서 다시 켤 수 있습니다.")
+                            .font(.caption)
+                            .foregroundStyle(OpenRouterTheme.secondaryText)
+                    }
+                }
+                .toggleStyle(.switch)
+                .tint(OpenRouterTheme.accent)
+
+                Toggle(isOn: Binding(
+                    get: { settings.launchAtLogin },
+                    set: { settings.setLaunchAtLogin($0) }
+                )) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("로그인 시 자동 실행")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(OpenRouterTheme.primaryText)
+                        Text("Mac에 로그인하면 메뉴 막대에 자동으로 나타납니다.")
+                            .font(.caption)
+                            .foregroundStyle(OpenRouterTheme.secondaryText)
+                    }
+                }
+                .toggleStyle(.switch)
+                .tint(OpenRouterTheme.accent)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(OpenRouterTheme.card)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(OpenRouterTheme.cardBorder, lineWidth: 1)
+            )
+
+            if let message = settings.loginItemStatusMessage {
+                Text(message)
+                    .font(.caption)
+                    .foregroundStyle(settings.loginItemError == nil ? OpenRouterTheme.secondaryText : Color.red)
+            }
+        }
+    }
+
     private var footnote: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("잔여 크레딧은 OpenRouter 공식 API에서 가져옵니다.")
@@ -206,7 +263,12 @@ private struct WindowConfigurator: NSViewRepresentable {
     func makeNSView(context: Context) -> NSView {
         let view = NSView()
         DispatchQueue.main.async {
-            view.window?.isReleasedWhenClosed = false
+            guard let window = view.window else { return }
+            window.isReleasedWhenClosed = false
+            // 로그인 항목으로 실행됐을 때는 메뉴 막대에만 조용히 상주한다.
+            if AppDelegate.launchedAsLoginItem {
+                window.close()
+            }
         }
         return view
     }
@@ -217,7 +279,7 @@ private struct WindowConfigurator: NSViewRepresentable {
 #if DEBUG
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ContentView(model: CreditsViewModel())
+        ContentView(model: CreditsViewModel(), settings: AppSettings())
     }
 }
 #endif
