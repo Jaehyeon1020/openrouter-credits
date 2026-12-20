@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var model = CreditsViewModel()
+    @ObservedObject var model: CreditsViewModel
 
     var body: some View {
         ScrollView {
@@ -203,7 +203,7 @@ struct ContentView: View {
 #if DEBUG
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
-        ContentView()
+        ContentView(model: CreditsViewModel())
     }
 }
 #endif

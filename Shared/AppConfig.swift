@@ -6,6 +6,7 @@ enum AppConfig {
     static let keychainService = "dev.jaehyeon.openroutercredits.apikey"
     static let keychainAccount = "openrouter-api-key"
     static let widgetKind = "OpenRouterCreditsWidget"
+    static let mainWindowID = "main"
 
     /// 앱과 위젯이 공유하는 App Group ID.
     /// iOS는 `group.<id>`, macOS는 팀 ID 접두사가 붙은 `<TEAMID>.group.<id>` 형식이어야 한다.

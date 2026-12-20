@@ -12,10 +12,17 @@ final class CreditsViewModel: ObservableObject {
     private let keychain = KeychainStore()
     private let store = SharedStore()
     private let client = OpenRouterClient()
+    private var refreshTimer: Timer?
 
     init() {
         snapshot = store.loadSnapshot()
         hasSavedKey = savedKey() != nil
+        startAutoRefreshIfNeeded()
+    }
+
+    /// 메뉴 막대에 표시할 짧은 잔액 문자열.
+    var menuBarText: String {
+        snapshot?.remainingText ?? "$—"
     }
 
     func refreshIfNeeded() {
@@ -34,6 +41,7 @@ final class CreditsViewModel: ObservableObject {
             hasSavedKey = true
             apiKeyInput = ""
             errorMessage = nil
+            startAutoRefreshIfNeeded()
             Task { await refresh() }
         } catch {
             errorMessage = "키 저장 실패: \(error.localizedDescription)"
@@ -68,6 +76,8 @@ final class CreditsViewModel: ObservableObject {
             hasSavedKey = false
             snapshot = nil
             errorMessage = nil
+            refreshTimer?.invalidate()
+            refreshTimer = nil
             store.clearSnapshot()
             WidgetCenter.shared.reloadTimelines(ofKind: AppConfig.widgetKind)
         } catch {
@@ -77,5 +87,17 @@ final class CreditsViewModel: ObservableObject {
 
     private func savedKey() -> String? {
         (try? keychain.read()).flatMap { $0 }
+    }
+
+    /// 메뉴 막대 잔액을 5분마다 자동 갱신한다.
+    private func startAutoRefreshIfNeeded() {
+        refreshTimer?.invalidate()
+        refreshTimer = nil
+        guard hasSavedKey else { return }
+        refreshTimer = Timer.scheduledTimer(withTimeInterval: 5 * 60, repeats: true) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                await self?.refresh()
+            }
+        }
     }
 }
