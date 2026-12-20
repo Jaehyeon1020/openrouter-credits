@@ -1,0 +1,495 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00441C58DACDE55A29A1ED04 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74DFDC408CDA45B829B78917 /* ContentView.swift */; };
+		0E4B0DEE08D70B83BD0D70A8 /* OpenRouterClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65BAAD3B81F2C6CEEDEF6F2E /* OpenRouterClient.swift */; };
+		17654975B7E980B9A439CB04 /* OpenRouterCreditsWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75581C22331EE8EDA791ACE5 /* OpenRouterCreditsWidgetBundle.swift */; };
+		17F443624AF8E5A42AAB6320 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB40AE4E87502E35D16EB5C6 /* SharedStore.swift */; };
+		38C50816FC1830D336F4AB29 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6018EE31B35C7DAE79EF7B8 /* AppConfig.swift */; };
+		3B4A13CF04555E321478EC21 /* CreditSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD3D1052FF522F0DCD23BF5 /* CreditSnapshot.swift */; };
+		51F3594D156C4B934AEE8B36 /* OpenRouterCreditsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 675E8CE8BECA4F3BC41DF53F /* OpenRouterCreditsApp.swift */; };
+		76F7F97BB7680DF604AF0AC9 /* OpenRouterCreditsWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0CAB60FED85042802B187676 /* OpenRouterCreditsWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		84195DDDDAEA7B2F75465342 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E5935A224209446D8BA4BB /* KeychainStore.swift */; };
+		98E0534DB15F156D0574FB97 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E5935A224209446D8BA4BB /* KeychainStore.swift */; };
+		A1A9556327CF729F0FF6B472 /* CreditSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD3D1052FF522F0DCD23BF5 /* CreditSnapshot.swift */; };
+		C0CB811C0816A6E7141EC2D9 /* CreditsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9AA160DD542E5DE872F303C /* CreditsViewModel.swift */; };
+		C1647C0A4A7349A28EA62743 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6018EE31B35C7DAE79EF7B8 /* AppConfig.swift */; };
+		CAACBDBD6EB989866CA437D7 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB40AE4E87502E35D16EB5C6 /* SharedStore.swift */; };
+		E94224C3FAB8493C27D6C57A /* CreditsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 015A1E8D25AE0D35C231EF0B /* CreditsWidget.swift */; };
+		EB1A9712A5C8BA04F05FE14C /* OpenRouterClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65BAAD3B81F2C6CEEDEF6F2E /* OpenRouterClient.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C041A5B65E6F5F4EEFAC8E8D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7BB8266A7288E88F5D8D864E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6482E9A0BE6FD199C29BB1B5;
+			remoteInfo = OpenRouterCreditsWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		09196A475C83306B05746157 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				76F7F97BB7680DF604AF0AC9 /* OpenRouterCreditsWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		015A1E8D25AE0D35C231EF0B /* CreditsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditsWidget.swift; sourceTree = "<group>"; };
+		0192A6DDDFDEB4D74B9265B4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0C83463085716D4C5ACD19E1 /* OpenRouterCreditsWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenRouterCreditsWidget.entitlements; sourceTree = "<group>"; };
+		0CAB60FED85042802B187676 /* OpenRouterCreditsWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = OpenRouterCreditsWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2BE1718ABE4DDE6DE711C003 /* OpenRouterCredits.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenRouterCredits.entitlements; sourceTree = "<group>"; };
+		3AD3D1052FF522F0DCD23BF5 /* CreditSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditSnapshot.swift; sourceTree = "<group>"; };
+		43E5935A224209446D8BA4BB /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		65BAAD3B81F2C6CEEDEF6F2E /* OpenRouterClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenRouterClient.swift; sourceTree = "<group>"; };
+		675E8CE8BECA4F3BC41DF53F /* OpenRouterCreditsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenRouterCreditsApp.swift; sourceTree = "<group>"; };
+		67857764494CF1783FDE04E2 /* OpenRouterCredits.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OpenRouterCredits.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		74DFDC408CDA45B829B78917 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		75581C22331EE8EDA791ACE5 /* OpenRouterCreditsWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenRouterCreditsWidgetBundle.swift; sourceTree = "<group>"; };
+		95A7B23D00BA3D2D538CC2E4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A9AA160DD542E5DE872F303C /* CreditsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditsViewModel.swift; sourceTree = "<group>"; };
+		DB40AE4E87502E35D16EB5C6 /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
+		E6018EE31B35C7DAE79EF7B8 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		536F75BCCF454D52686B4061 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E6018EE31B35C7DAE79EF7B8 /* AppConfig.swift */,
+				3AD3D1052FF522F0DCD23BF5 /* CreditSnapshot.swift */,
+				43E5935A224209446D8BA4BB /* KeychainStore.swift */,
+				65BAAD3B81F2C6CEEDEF6F2E /* OpenRouterClient.swift */,
+				DB40AE4E87502E35D16EB5C6 /* SharedStore.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		84BFDF95EB5FA6433B97790C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				67857764494CF1783FDE04E2 /* OpenRouterCredits.app */,
+				0CAB60FED85042802B187676 /* OpenRouterCreditsWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A8A316EE8D024D71190B632F = {
+			isa = PBXGroup;
+			children = (
+				D6FD8AB69FAFCEFA5BFEE0C1 /* App */,
+				536F75BCCF454D52686B4061 /* Shared */,
+				E42B01AA3E133CF410630681 /* Widget */,
+				84BFDF95EB5FA6433B97790C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D6FD8AB69FAFCEFA5BFEE0C1 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				74DFDC408CDA45B829B78917 /* ContentView.swift */,
+				A9AA160DD542E5DE872F303C /* CreditsViewModel.swift */,
+				95A7B23D00BA3D2D538CC2E4 /* Info.plist */,
+				2BE1718ABE4DDE6DE711C003 /* OpenRouterCredits.entitlements */,
+				675E8CE8BECA4F3BC41DF53F /* OpenRouterCreditsApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E42B01AA3E133CF410630681 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				015A1E8D25AE0D35C231EF0B /* CreditsWidget.swift */,
+				0192A6DDDFDEB4D74B9265B4 /* Info.plist */,
+				0C83463085716D4C5ACD19E1 /* OpenRouterCreditsWidget.entitlements */,
+				75581C22331EE8EDA791ACE5 /* OpenRouterCreditsWidgetBundle.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6482E9A0BE6FD199C29BB1B5 /* OpenRouterCreditsWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EC774D4A65BD702392F87393 /* Build configuration list for PBXNativeTarget "OpenRouterCreditsWidget" */;
+			buildPhases = (
+				991DB9D54BFADCD43E873B77 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OpenRouterCreditsWidget;
+			packageProductDependencies = (
+			);
+			productName = OpenRouterCreditsWidget;
+			productReference = 0CAB60FED85042802B187676 /* OpenRouterCreditsWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		6D089FE5EF5576FD2F23477C /* OpenRouterCredits */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5EEB5A0BF749E1BF3995C7DD /* Build configuration list for PBXNativeTarget "OpenRouterCredits" */;
+			buildPhases = (
+				60037409544C5057C950015E /* Sources */,
+				09196A475C83306B05746157 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				95DBB54CD347364FB4D8F240 /* PBXTargetDependency */,
+			);
+			name = OpenRouterCredits;
+			packageProductDependencies = (
+			);
+			productName = OpenRouterCredits;
+			productReference = 67857764494CF1783FDE04E2 /* OpenRouterCredits.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7BB8266A7288E88F5D8D864E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					6482E9A0BE6FD199C29BB1B5 = {
+						ProvisioningStyle = Automatic;
+					};
+					6D089FE5EF5576FD2F23477C = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0789EA11F6C8C59DB24118FE /* Build configuration list for PBXProject "OpenRouterCredits" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A8A316EE8D024D71190B632F;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 84BFDF95EB5FA6433B97790C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6D089FE5EF5576FD2F23477C /* OpenRouterCredits */,
+				6482E9A0BE6FD199C29BB1B5 /* OpenRouterCreditsWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		60037409544C5057C950015E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				38C50816FC1830D336F4AB29 /* AppConfig.swift in Sources */,
+				00441C58DACDE55A29A1ED04 /* ContentView.swift in Sources */,
+				3B4A13CF04555E321478EC21 /* CreditSnapshot.swift in Sources */,
+				C0CB811C0816A6E7141EC2D9 /* CreditsViewModel.swift in Sources */,
+				98E0534DB15F156D0574FB97 /* KeychainStore.swift in Sources */,
+				EB1A9712A5C8BA04F05FE14C /* OpenRouterClient.swift in Sources */,
+				51F3594D156C4B934AEE8B36 /* OpenRouterCreditsApp.swift in Sources */,
+				17F443624AF8E5A42AAB6320 /* SharedStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		991DB9D54BFADCD43E873B77 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1647C0A4A7349A28EA62743 /* AppConfig.swift in Sources */,
+				A1A9556327CF729F0FF6B472 /* CreditSnapshot.swift in Sources */,
+				E94224C3FAB8493C27D6C57A /* CreditsWidget.swift in Sources */,
+				84195DDDDAEA7B2F75465342 /* KeychainStore.swift in Sources */,
+				0E4B0DEE08D70B83BD0D70A8 /* OpenRouterClient.swift in Sources */,
+				17654975B7E980B9A439CB04 /* OpenRouterCreditsWidgetBundle.swift in Sources */,
+				CAACBDBD6EB989866CA437D7 /* SharedStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		95DBB54CD347364FB4D8F240 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6482E9A0BE6FD199C29BB1B5 /* OpenRouterCreditsWidget */;
+			targetProxy = C041A5B65E6F5F4EEFAC8E8D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0B1BB00CCC12E9501417896C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/OpenRouterCreditsWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.jaehyeon.openroutercredits.widget;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		0DE96CF696D558BFFD1B6023 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/OpenRouterCredits.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.jaehyeon.openroutercredits;
+				PRODUCT_NAME = OpenRouterCredits;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6125021757823B80BDCA086F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6EC8DFDA093E668FEEE677D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = App/OpenRouterCredits.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.jaehyeon.openroutercredits;
+				PRODUCT_NAME = OpenRouterCredits;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		769948459D46C2BCDF42FA8B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/OpenRouterCreditsWidget.entitlements;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.jaehyeon.openroutercredits.widget;
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E834B44EBB798760608A6347 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0789EA11F6C8C59DB24118FE /* Build configuration list for PBXProject "OpenRouterCredits" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E834B44EBB798760608A6347 /* Debug */,
+				6125021757823B80BDCA086F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5EEB5A0BF749E1BF3995C7DD /* Build configuration list for PBXNativeTarget "OpenRouterCredits" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6EC8DFDA093E668FEEE677D1 /* Debug */,
+				0DE96CF696D558BFFD1B6023 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EC774D4A65BD702392F87393 /* Build configuration list for PBXNativeTarget "OpenRouterCreditsWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0B1BB00CCC12E9501417896C /* Debug */,
+				769948459D46C2BCDF42FA8B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 7BB8266A7288E88F5D8D864E /* Project object */;
+}

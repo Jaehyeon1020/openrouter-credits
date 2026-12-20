@@ -1,0 +1,85 @@
+name: OpenRouterCredits
+options:
+  bundleIdPrefix: dev.jaehyeon
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    # 팀을 지정하려면 아래 주석을 풀고 Development Team ID를 넣거나 Xcode에서 선택하세요.
+    # DEVELOPMENT_TEAM: XXXXXXXXXX
+
+targets:
+  OpenRouterCredits:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: App
+      - path: Shared
+    dependencies:
+      - target: OpenRouterCreditsWidget
+        embed: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: OpenRouter 크레딧
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        UILaunchScreen: {}
+        AppGroupIdentifier: group.dev.jaehyeon.openroutercredits
+        KeychainAccessGroup: $(AppIdentifierPrefix)group.dev.jaehyeon.openroutercredits
+    entitlements:
+      path: App/OpenRouterCredits.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups:
+          - group.dev.jaehyeon.openroutercredits
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)group.dev.jaehyeon.openroutercredits
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.jaehyeon.openroutercredits
+        PRODUCT_NAME: OpenRouterCredits
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_PREVIEWS: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  OpenRouterCreditsWidget:
+    type: app-extension
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: Widget
+      - path: Shared
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: OpenRouter 크레딧 위젯
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        AppGroupIdentifier: group.dev.jaehyeon.openroutercredits
+        KeychainAccessGroup: $(AppIdentifierPrefix)group.dev.jaehyeon.openroutercredits
+    entitlements:
+      path: Widget/OpenRouterCreditsWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups:
+          - group.dev.jaehyeon.openroutercredits
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)group.dev.jaehyeon.openroutercredits
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.jaehyeon.openroutercredits.widget
+        TARGETED_DEVICE_FAMILY: "1,2"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
