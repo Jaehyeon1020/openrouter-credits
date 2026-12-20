@@ -71,31 +71,15 @@ struct CreditsWidgetView: View {
 
     private func content(_ snapshot: CreditSnapshot) -> some View {
         ZStack {
-            VStack(spacing: family == .systemMedium ? 6 : 3) {
-                HStack(spacing: 4) {
-                    Text("Total available")
-                    Image(systemName: "info.circle")
-                        .font(.system(size: family == .systemMedium ? 12 : 10))
-                }
-                .font(.system(size: family == .systemMedium ? 15 : 12, weight: .medium))
-                .foregroundStyle(OpenRouterTheme.secondaryText)
-
-                Text(snapshot.remainingText)
-                    .font(.system(size: family == .systemMedium ? 50 : 38, weight: .bold))
-                    .tracking(-1.2)
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
-                    .foregroundStyle(snapshot.isNegative ? Color.red : OpenRouterTheme.primaryText)
-
-                Text(subtitle(for: snapshot))
-                    .font(.system(size: family == .systemMedium ? 15 : 11))
-                    .foregroundStyle(OpenRouterTheme.secondaryText)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
-            }
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-            .padding(.horizontal, family == .systemMedium ? 24 : 8)
+            Text(snapshot.remainingText)
+                .font(.system(size: family == .systemMedium ? 56 : 42, weight: .bold))
+                .tracking(-1.4)
+                .minimumScaleFactor(0.45)
+                .lineLimit(1)
+                .foregroundStyle(snapshot.isNegative ? Color.red : OpenRouterTheme.primaryText)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                .padding(.horizontal, family == .systemMedium ? 20 : 6)
 
             brandLabel
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -109,33 +93,25 @@ struct CreditsWidgetView: View {
             .foregroundStyle(OpenRouterTheme.primaryText.opacity(0.85))
     }
 
-    private func subtitle(for snapshot: CreditSnapshot) -> String {
-        snapshot.source == .account ? "Pay-as-you-go balance" : "API key balance"
-    }
-
     // MARK: - Empty
 
     private var emptyState: some View {
         ZStack {
             VStack(spacing: 4) {
-                Text("Total available")
-                    .font(.system(size: family == .systemMedium ? 15 : 12, weight: .medium))
-                    .foregroundStyle(OpenRouterTheme.secondaryText)
-
                 Text("$—")
-                    .font(.system(size: family == .systemMedium ? 50 : 38, weight: .bold))
-                    .tracking(-1.2)
+                    .font(.system(size: family == .systemMedium ? 56 : 42, weight: .bold))
+                    .tracking(-1.4)
                     .foregroundStyle(OpenRouterTheme.primaryText)
 
-                Text("Open the app to add your API key")
-                    .font(.system(size: family == .systemMedium ? 15 : 10))
+                Text("Add API key in app")
+                    .font(.system(size: family == .systemMedium ? 13 : 10))
                     .foregroundStyle(OpenRouterTheme.secondaryText)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-            .padding(.horizontal, family == .systemMedium ? 24 : 8)
+            .padding(.horizontal, family == .systemMedium ? 20 : 6)
 
             brandLabel
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
