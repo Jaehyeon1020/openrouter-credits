@@ -70,17 +70,21 @@ open ~/repo/openrouter-credits/OpenRouterCredits.xcodeproj
 ```
 `project.yml`을 수정한 뒤에는 `xcodegen generate` 로 프로젝트를 다시 만듭니다 (XcodeGen은 이미 설치됨).
 
-### 3. 서명 설정
-- Xcode에서 `OpenRouterCredits` 타깃 → Signing & Capabilities → Team 선택
-  (`OpenRouterCreditsWidget` 타깃도 동일하게 선택)
-- 자동 서명이 켜져 있으면 App Groups / Keychain Sharing / App Sandbox(네트워크 클라이언트 포함)는
-  entitlements 파일에 이미 정의되어 있습니다.
-- 번들 ID를 바꾸고 싶다면 `project.yml`의 아래 3곳을 **같은 값으로** 바꾼 뒤 재생성하세요.
+### 3. 서명 설정 (무료 Apple ID로 충분)
+유료 Apple Developer Program은 필요 없습니다. 개인 용도라면 **Xcode에 무료 Apple ID를 로그인해
+Personal Team을 선택**하면 됩니다. (App Store/TestFlight 배포나 Developer ID 배포가 필요할 때만 유료)
+
+- Xcode → Settings → Accounts에서 Apple ID 추가(무료)
+- `OpenRouterCredits` 타깃 → Signing & Capabilities → Team에서 Personal Team 선택
+- `OpenRouterCreditsWidget` 타깃도 동일하게 선택
+- App Groups / Keychain Sharing / App Sandbox(+네트워크 클라이언트)는 entitlements 파일에 이미 정의되어 있음
+- 무료 Personal Team으로는 **Mac 로컬 실행은 제한 없이** 가능하고, iPhone은 본인 기기에 설치할 수 있지만
+  프로비저닝 프로파일이 **7일마다 만료**되어 재빌드·재설치가 필요합니다 (기기 3대, 앱 3개, App ID 10개/7일 제한).
+- 번들 ID/App Group을 바꾸고 싶다면 `project.yml`에서 아래 값을 **같은 값으로** 바꾼 뒤 `xcodegen generate`:
   - `PRODUCT_BUNDLE_IDENTIFIER` (앱 / 위젯)
-  - `AppGroupIdentifier` (Info.plist)
-  - `com.apple.security.application-groups` (entitlements)
+  - `APP_GROUP_ID` 두 줄 — iOS는 `group.<id>`, macOS는 `$(TeamIdentifierPrefix)group.<id>`
   - `KeychainAccessGroup` (Info.plist / entitlements)
-  - `Shared/AppConfig.swift`의 기본값 (`defaultAppGroupID`, `keychainService`)
+  - `Shared/AppConfig.swift`의 `baseAppGroupID`, `keychainService`
 
 ### 4. 실행
 - **Mac**: 실행 스킴 `OpenRouterCredits` → My Mac → Run.
@@ -94,12 +98,16 @@ open ~/repo/openrouter-credits/OpenRouterCredits.xcodeproj
 
 ## 주의사항 / 트레이드오프
 
-- **Apple Developer 계정**: 앱 ↔ 위젯 간 App Group + Keychain Sharing 은 유료 Apple Developer Program($99/년)
-  서명을 권장합니다. 무료 개인 팀은 App Groups 같은 일부 capability가 제한될 수 있고
-  (키체인 공유 실패 시 앱 내부 키체인으로 폴백하도록 작성해 둠), 위젯이 키를 직접 못 읽으면
-  마지막 스냅샷만 표시됩니다.
-- **Info.plist의 `$(AppIdentifierPrefix)`**: Xcode 빌드 시 팀 ID로 펼쳐집니다. 펼쳐지지 않으면
-  `AppConfig.keychainAccessGroup` 이 `nil` 로 처리되어 앱 단독 저장으로 폴백합니다.
+- **Apple Developer 계정(무료 Personal Team)**: Apple의 Supported capabilities 표 기준으로
+  App Groups / Keychain Sharing / App Sandbox 는 무료 Apple Developer 계정에서도 사용 가능합니다.
+  다만 위젯은 ad-hoc 서명으로는 macOS `chronod`가 로드를 거부하므로 **Apple Development 인증서(무료 팀 서명)** 가 필요합니다.
+  - macOS: App Group ID가 팀 ID 접두사 형식(`<TEAMID>.group.<id>`)이어야 해서 `project.yml`의 `APP_GROUP_ID[sdk=macosx*]`와
+    `Shared/AppConfig.swift`(서명에서 Team ID를 읽어 구성)에서 처리합니다.
+  - 키체인 공유가 실패하면 앱 내부 키체인으로 폴백하고, 위젯이 키를 직접 못 읽으면 마지막 스냅샷만 표시됩니다.
+  - iOS에서 App Group 등록이 막히는 경우(팀/식별자 충돌 등)에도 앱 자체는 동작하며, 앱이 저장한 스냅샷/키 공유만 제한됩니다.
+- **Info.plist의 `$(APP_GROUP_ID)` / `$(AppIdentifierPrefix)`**: Xcode 빌드 시 팀 ID로 펼쳐집니다.
+  펼쳐지지 않으면 `AppConfig`가 macOS에서는 서명의 Team ID로 App Group ID를 직접 만들고,
+  키체인 접근 그룹은 `nil`로 처리해 앱 단독 저장으로 폴백합니다.
 - **macOS App Sandbox**: `project.yml` entitlements에 `app-sandbox` 와 `network.client` 가 켜져 있습니다.
   macOS App Group 컨테이너를 쓰려면 샌드박스가 필요합니다.
 - **API 키 종류**: `/credits` 는 Management key가 없으면 403이므로, 일반 키 사용자는 위젯에

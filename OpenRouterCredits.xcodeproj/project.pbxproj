@@ -290,6 +290,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP_ID = group.dev.jaehyeon.openroutercredits;
+				"APP_GROUP_ID[sdk=macosx*]" = "$(TeamIdentifierPrefix)group.dev.jaehyeon.openroutercredits";
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -396,6 +398,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_GROUP_ID = group.dev.jaehyeon.openroutercredits;
+				"APP_GROUP_ID[sdk=macosx*]" = "$(TeamIdentifierPrefix)group.dev.jaehyeon.openroutercredits";
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
