@@ -70,31 +70,43 @@ struct CreditsWidgetView: View {
     // MARK: - Balance
 
     private func content(_ snapshot: CreditSnapshot) -> some View {
-        VStack(spacing: family == .systemMedium ? 6 : 3) {
-            HStack(spacing: 4) {
-                Text("Total available")
-                Image(systemName: "info.circle")
-                    .font(.system(size: family == .systemMedium ? 12 : 10))
-            }
-            .font(.system(size: family == .systemMedium ? 15 : 12, weight: .medium))
-            .foregroundStyle(OpenRouterTheme.secondaryText)
-
-            Text(snapshot.remainingText)
-                .font(.system(size: family == .systemMedium ? 50 : 38, weight: .bold))
-                .tracking(-1.2)
-                .minimumScaleFactor(0.5)
-                .lineLimit(1)
-                .foregroundStyle(snapshot.isNegative ? Color.red : OpenRouterTheme.primaryText)
-
-            Text(subtitle(for: snapshot))
-                .font(.system(size: family == .systemMedium ? 15 : 11))
+        ZStack {
+            VStack(spacing: family == .systemMedium ? 6 : 3) {
+                HStack(spacing: 4) {
+                    Text("Total available")
+                    Image(systemName: "info.circle")
+                        .font(.system(size: family == .systemMedium ? 12 : 10))
+                }
+                .font(.system(size: family == .systemMedium ? 15 : 12, weight: .medium))
                 .foregroundStyle(OpenRouterTheme.secondaryText)
-                .lineLimit(1)
-                .minimumScaleFactor(0.75)
+
+                Text(snapshot.remainingText)
+                    .font(.system(size: family == .systemMedium ? 50 : 38, weight: .bold))
+                    .tracking(-1.2)
+                    .minimumScaleFactor(0.5)
+                    .lineLimit(1)
+                    .foregroundStyle(snapshot.isNegative ? Color.red : OpenRouterTheme.primaryText)
+
+                Text(subtitle(for: snapshot))
+                    .font(.system(size: family == .systemMedium ? 15 : 11))
+                    .foregroundStyle(OpenRouterTheme.secondaryText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+            .padding(.horizontal, family == .systemMedium ? 24 : 8)
+
+            brandLabel
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-        .padding(.horizontal, family == .systemMedium ? 24 : 8)
+    }
+
+    private var brandLabel: some View {
+        Text("OpenRouter")
+            .font(.system(size: family == .systemMedium ? 12 : 11, weight: .semibold))
+            .tracking(0.2)
+            .foregroundStyle(OpenRouterTheme.primaryText.opacity(0.85))
     }
 
     private func subtitle(for snapshot: CreditSnapshot) -> String {
@@ -104,25 +116,30 @@ struct CreditsWidgetView: View {
     // MARK: - Empty
 
     private var emptyState: some View {
-        VStack(spacing: 4) {
-            Text("Total available")
-                .font(.system(size: family == .systemMedium ? 15 : 12, weight: .medium))
-                .foregroundStyle(OpenRouterTheme.secondaryText)
+        ZStack {
+            VStack(spacing: 4) {
+                Text("Total available")
+                    .font(.system(size: family == .systemMedium ? 15 : 12, weight: .medium))
+                    .foregroundStyle(OpenRouterTheme.secondaryText)
 
-            Text("$—")
-                .font(.system(size: family == .systemMedium ? 50 : 38, weight: .bold))
-                .tracking(-1.2)
-                .foregroundStyle(OpenRouterTheme.primaryText)
+                Text("$—")
+                    .font(.system(size: family == .systemMedium ? 50 : 38, weight: .bold))
+                    .tracking(-1.2)
+                    .foregroundStyle(OpenRouterTheme.primaryText)
 
-            Text("Open the app to add your API key")
-                .font(.system(size: family == .systemMedium ? 15 : 10))
-                .foregroundStyle(OpenRouterTheme.secondaryText)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
+                Text("Open the app to add your API key")
+                    .font(.system(size: family == .systemMedium ? 15 : 10))
+                    .foregroundStyle(OpenRouterTheme.secondaryText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+            .padding(.horizontal, family == .systemMedium ? 24 : 8)
+
+            brandLabel
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-        .padding(.horizontal, family == .systemMedium ? 24 : 8)
     }
 }
 
