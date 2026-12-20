@@ -33,6 +33,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.utilities
+        LSUIElement: true
         AppGroupIdentifier: $(APP_GROUP_ID)
         KeychainAccessGroup: $(AppIdentifierPrefix)group.dev.jaehyeon.openroutercredits
     entitlements:

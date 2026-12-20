@@ -26,5 +26,7 @@
 	<string>$(AppIdentifierPrefix)group.dev.jaehyeon.openroutercredits</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
+	<key>LSUIElement</key>
+	<true/>
 </dict>
 </plist>
